@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse current musical instruments and professional audio equipment from SoundMind.">
+  <title>Shop Instruments & Equipment | SoundMind</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/theme.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="../index.html"><span class="brand-mark">SM</span><span>Sound<span class="accent">Mind</span><small>PRO AUDIO · MUSIC · EVENTS</small></span></a>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="../index.html">Home</a>
+      <a href="shop.html">Shop Instruments</a>
+      <a href="events.html">Events & Services</a>
+      <a href="rentals.html">Rentals</a>
+      <a href="stage-led-screens.html">Stage & LED Screens</a>
+      <a href="manufacturing.html">Import & Manufacturing</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact Us</a>
+      <a class="cart-link" href="cart.html">Cart <span id="cart-count">0</span></a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">SOUNDMIND / LIVE CATALOGUE</p>
+      <h1>Instruments & Equipment</h1>
+      <p>Browse current products added by our team. Only active, non-demo listings appear here, and the catalogue refreshes automatically while you browse.</p>
+    </div>
+  </section>
+  <section class="container page-content">
+    <div class="section-heading">
+      <div><p class="eyebrow">FIND YOUR GEAR</p><h2>Shop the live catalogue</h2></div>
+      <p>Search the current inventory or filter by a category.</p>
+    </div>
+    <div class="toolbar shop-search-bar">
+      <input class="search-input" id="product-search" type="search" placeholder="Search products, brands or equipment…" aria-label="Search current products">
+      <select id="category-filter" class="search-input" aria-label="Filter by product category">
+        <option value="">All categories</option>
+      </select>
+    </div>
+    <section class="shop-categories" aria-labelledby="shop-categories-title">
+      <div class="shop-categories-heading">
+        <div><p class="eyebrow">FIND YOUR GEAR</p><h2 id="shop-categories-title">Browse by category</h2></div>
+        <p>Category images are visual references. Current stock is shown only in the live listings below.</p>
+      </div>
+      <div id="shop-category-links" class="shop-category-grid"></div>
+    </section>
+    <section id="category-details" class="category-details" aria-live="polite" hidden></section>
+    <p id="shop-live-status" class="form-note" aria-live="polite">Loading current equipment listings…</p>
+    <div id="shop-products" class="product-grid"><p class="muted">Loading products…</p></div>
+    <p class="sample-note">Availability and prices can change. Contact SoundMind to confirm details before ordering.</p>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div><a class="brand footer-brand" href="../index.html"><span class="brand-mark">SM</span><span>Sound<span class="accent">Mind</span><small>PRO AUDIO · MUSIC · EVENTS</small></span></a><p>Sound, instruments and event solutions for every stage.</p></div>
+    <div><h4>Explore</h4><a href="shop.html">Shop</a><a href="rentals.html">Rentals</a><a href="events.html">Event services</a></div>
+    <div><h4>Company</h4><a href="about.html">About us</a><a href="manufacturing.html">Manufacturing</a><a href="contact.html">Contact</a></div>
+    <div><h4>Contact</h4><p>Uganda: <a href="tel:+256776168127">+256 776 168 127</a></p><p>Nigeria: <a href="tel:+2348039650703">+234 803 965 0703</a></p><p>International: <a href="tel:+8613450208129">+86 134 5020 8129</a></p><p>Email: <a href="mailto:info@soundmind.com">info@soundmind.com</a></p><p>Kampala · Nairobi · Abuja · Accra · Lagos · Dallas</p></div>
+  </div>
+  <div class="container footer-bottom"><span>© <span id="year"></span> SoundMind. All rights reserved.</span><span>SoundMind — professional audio, music and event solutions.</span></div>
+</footer>
+<script src="../js/api.js"></script>
+<script src="../js/navigation.js"></script>
+<script src="../js/shop.js"></script>
+</body>
+</html>
