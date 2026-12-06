@@ -1,0 +1,14 @@
+document.addEventListener('DOMContentLoaded',()=>{
+ const target=document.getElementById('cart-content'), checkout=document.getElementById('checkout-area');
+ const draw=()=>{
+  const cart=SM.cart();
+  if(!cart.length){target.innerHTML='<div class="empty-state"><h2>Your cart is empty</h2><p>Browse the shop and add products to your cart.</p><a class="btn btn-primary" href="/pages/shop.html">Browse shop</a></div>';checkout.classList.add('hidden');return;}
+  const total=cart.reduce((s,i)=>s+Number(i.price_ugx||0)*i.quantity,0);
+  target.innerHTML=`<div class="panel"><h2>Cart items</h2>${cart.map((i,n)=>`<div class="cart-row"><div><strong>${SM.escape(i.name||('Product #'+i.product_id))}</strong><p class="muted">${SM.money(i.price_ugx)} each</p></div><div class="qty-control"><button data-action="minus" data-index="${n}" aria-label="Decrease quantity">−</button><span>${i.quantity}</span><button data-action="plus" data-index="${n}" aria-label="Increase quantity">+</button></div><div class="cart-price">${SM.money(Number(i.price_ugx||0)*i.quantity)} <button class="btn btn-ghost" data-action="remove" data-index="${n}">Remove</button></div></div>`).join('')}<div class="total-line"><span>Estimated total</span><span>${SM.money(total)}</span></div><p class="form-note">Only genuine products with verified prices can be ordered. Demonstration products are rejected by the server.</p><button id="show-checkout" class="btn btn-primary">Continue to delivery details</button></div>`;
+  checkout.classList.add('hidden');
+ };
+ target.addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(!b)return;const cart=SM.cart(),i=Number(b.dataset.index);if(b.dataset.action==='remove')cart.splice(i,1);if(b.dataset.action==='plus')cart[i].quantity=Math.min(99,cart[i].quantity+1);if(b.dataset.action==='minus')cart[i].quantity=Math.max(1,cart[i].quantity-1);SM.saveCart(cart);draw();});
+ target.addEventListener('click',e=>{if(e.target.id==='show-checkout')checkout.classList.remove('hidden');});
+ document.getElementById('checkout-form').addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget;const notice=form.querySelector('.form-message'),button=form.querySelector('button[type=submit]');try{button.disabled=true;button.textContent='Submitting…';const fields=Object.fromEntries(new FormData(form).entries());const data=await SM.request('/orders',{method:'POST',body:JSON.stringify({...fields,items:SM.cart().map(i=>({product_id:i.product_id,quantity:i.quantity}))})});notice.className='notice form-message';notice.textContent=`${data.message} Order reference: ${data.order_number}`;SM.saveCart([]);draw();}catch(err){notice.className='notice error form-message';notice.textContent=err.message;}finally{button.disabled=false;button.textContent=button.dataset.label;}});
+ draw();
+});
